@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "217065599002",
+    "project_id": "appregimento",
+    "storage_bucket": "appregimento.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:217065599002:android:2057af8ae39f10b48b61a3",
+        "android_client_info": {
+          "package_name": "com.example.app_regimento"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAwYZuc0EQOTAYIweDaJzEWv1xONpItAoA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
