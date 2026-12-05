@@ -51,6 +51,7 @@ class DefaultFirebaseOptions {
     appId: '1:217065599002:android:2057af8ae39f10b48b61a3',
     messagingSenderId: '217065599002',
     projectId: 'appregimento',
+    databaseURL: 'https://appregimento-default-rtdb.firebaseio.com',
     storageBucket: 'appregimento.firebasestorage.app',
   );
   static const FirebaseOptions ios = FirebaseOptions(
@@ -58,7 +59,9 @@ class DefaultFirebaseOptions {
     appId: '1:217065599002:ios:c32e7db2fe84ccbe8b61a3',
     messagingSenderId: '217065599002',
     projectId: 'appregimento',
+    databaseURL: 'https://appregimento-default-rtdb.firebaseio.com',
     storageBucket: 'appregimento.firebasestorage.app',
+    iosClientId: '217065599002-sacn65s5b0b7gbg2p3igluon7a8066da.apps.googleusercontent.com',
     iosBundleId: 'com.example.appRegimento',
   );
 
@@ -68,6 +71,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '217065599002',
     projectId: 'appregimento',
     authDomain: 'appregimento.firebaseapp.com',
+    databaseURL: 'https://appregimento-default-rtdb.firebaseio.com',
     storageBucket: 'appregimento.firebasestorage.app',
     measurementId: 'G-HEWMV5Q4CW',
   );

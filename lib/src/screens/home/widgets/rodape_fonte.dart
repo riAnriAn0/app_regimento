@@ -5,9 +5,9 @@ import 'botao_abrir_documento.dart';
 
 class RodapeFonte extends StatelessWidget {
   final VoidCallback aoAbrirDocumento;
+  final VoidCallback aoSair;
 
-  const RodapeFonte({super.key, required this.aoAbrirDocumento});
-
+  const RodapeFonte({super.key, required this.aoAbrirDocumento, required this.aoSair});
   static const Color fundo = Color(0xFF14231A);
   static const Color limao = Color(0xFFD9F99D);
   static const Color textoClaro = Color(0xFFB8C4BC);
@@ -47,6 +47,23 @@ class RodapeFonte extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           BotaoAbrirDocumento(aoTocar: aoAbrirDocumento),
+          const SizedBox(height: 12),
+
+          OutlinedButton.icon(
+            onPressed: aoSair,
+            icon: const Icon(Icons.logout_rounded, size: 18),
+            label: Text(
+              'Sair da conta',
+              style: GoogleFonts.openSans(fontSize: 14, fontWeight: FontWeight.w700),
+            ),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: limao,
+              side: const BorderSide(color: Color(0x66D9F99D)),
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+            ),
+          ),
+
           const SizedBox(height: 24),
           const Divider(color: Color(0x22FFFFFF), height: 1),
           const SizedBox(height: 16),

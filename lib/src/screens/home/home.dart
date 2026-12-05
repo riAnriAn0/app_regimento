@@ -1,5 +1,9 @@
+import 'package:app_regimento/src/screens/login/login_google.dart';
+import 'package:app_regimento/src/screens/login/tela_login.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import '../../data/regimento_dados.dart';
 import '../../models/artigo.dart';
 import '../../models/assunto.dart';
@@ -18,7 +22,9 @@ import 'widgets/rodape_fonte.dart';
 
 /// Tela principal: o resumo do regimento disciplinar.
 class Home extends StatefulWidget {
-  const Home({super.key});
+  final User? usuario;
+
+  const Home({super.key, required this.usuario});
 
   @override
   State<Home> createState() => _HomeState();
@@ -29,7 +35,7 @@ class _HomeState extends State<Home> {
   bool _carregando = true;
 
   String _busca = '';
-  Categoria _categoria = categorias[3]; 
+  Categoria _categoria = categorias[0]; 
   Assunto? _assunto;
 
   @override
@@ -63,6 +69,15 @@ class _HomeState extends State<Home> {
       }
     }
     return resultado;
+  }
+  
+  Future<void> _sair() async {
+    await LoginGoogle.sair();
+    if (!mounted) return;
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(builder: (_) => const TelaLogin()),
+      (rota) => false,
+    );
   }
 
   void _escolherCategoria(Categoria categoria) {
@@ -114,7 +129,7 @@ class _HomeState extends State<Home> {
   Widget build(BuildContext context) {
     final lista = _artigosFiltrados();
 
-    return Scaffold(
+    return Scaffold(  
       backgroundColor: AppColors.fundo,
       body: _carregando
           ? const Center(child: CircularProgressIndicator(color: AppColors.verde))
@@ -122,8 +137,8 @@ class _HomeState extends State<Home> {
               padding: EdgeInsets.zero,
               children: [
                 CardLogoIfma(
-                  textoPrincipal: 'Regimento sem complicação',
-                  textoSecundario: 'O que você precisa saber, direto ao ponto.',
+                  textoPrincipal: 'Olá ${widget.usuario?.displayName ?? 'usuário'}!',
+                  textoSecundario: 'As regras do campus, direto ao ponto.',
                   compactado: true,
                 ),
                 Padding(
@@ -204,10 +219,11 @@ class _HomeState extends State<Home> {
                     ],
                   ),
                 ),
-                RodapeFonte(aoAbrirDocumento: _abrirPdf),
+                const SizedBox(height: 24),
+                RodapeFonte(aoAbrirDocumento: _abrirPdf, aoSair: _sair),
               ],
             ),
-    );
+      );
   }
 
   String _tituloDaLista() {
