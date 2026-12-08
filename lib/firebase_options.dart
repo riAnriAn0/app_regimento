@@ -61,6 +61,7 @@ class DefaultFirebaseOptions {
     projectId: 'appregimento',
     databaseURL: 'https://appregimento-default-rtdb.firebaseio.com',
     storageBucket: 'appregimento.firebasestorage.app',
+    androidClientId: '217065599002-nnrejqpjuadvv79bgrrc3t6thlqqbtfl.apps.googleusercontent.com',
     iosClientId: '217065599002-sacn65s5b0b7gbg2p3igluon7a8066da.apps.googleusercontent.com',
     iosBundleId: 'com.example.appRegimento',
   );

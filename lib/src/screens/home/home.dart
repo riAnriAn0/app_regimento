@@ -3,7 +3,6 @@ import 'package:app_regimento/src/screens/login/tela_login.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:google_sign_in/google_sign_in.dart';
 import '../../data/regimento_dados.dart';
 import '../../models/artigo.dart';
 import '../../models/assunto.dart';
@@ -45,16 +44,17 @@ class _HomeState extends State<Home> {
   }
 
   Future<void> _carregar() async {
-    final lista = await carregarArtigos();
-    if (!mounted) return;
-    setState(() {
-      _artigos = lista;
-      _carregando = false;
-    });
+    try {
+      final lista = await carregarRegimento();
+      if (!mounted) return;
+      setState(() => _artigos = lista);
+    } catch (e) {
+      debugPrint('Erro ao carregar regimento: $e');
+    } finally {
+      if (mounted) setState(() => _carregando = false);
+    }
   }
 
-  /// Decide o que aparece na lista.
-  /// Prioridade: busca > assunto > categoria.
   List<Artigo> _artigosFiltrados() {
     final termo = _busca.trim().toLowerCase();
     final resultado = <Artigo>[];

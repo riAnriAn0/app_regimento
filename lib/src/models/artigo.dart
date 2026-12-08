@@ -32,8 +32,8 @@ class Artigo {
       titulo: json['titulo'],
       explicacao: json['explicacao_simples'],
       textoOficial: json['texto_oficial'],
-      sancoes: List<String>.from(json['sancao_possivel']),
-      tags: List<String>.from(json['tags']),
+      sancoes: List<String>.from(json['sancao_possivel'] ?? []),
+      tags: List<String>.from(json['tags'] ?? []),
     );
   }
 

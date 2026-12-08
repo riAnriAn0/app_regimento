@@ -72,8 +72,6 @@ class RodapeFonte extends StatelessWidget {
             children: [
               Text('IFMA - Campus Caxias',
                   style: GoogleFonts.openSans(fontSize: 11, color: textoClaro)),
-              Text('teste@ifma.edu.br',
-                  style: GoogleFonts.openSans(fontSize: 11, color: limao)),
             ],
           ),
         ],

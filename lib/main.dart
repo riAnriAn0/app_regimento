@@ -1,5 +1,4 @@
-﻿import 'package:app_regimento/src/screens/home/home.dart';
-import 'package:app_regimento/src/screens/login/tela_login.dart';
+﻿import 'package:app_regimento/src/screens/login/tela_login.dart';
 import 'package:app_regimento/src/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -24,4 +23,4 @@ class MyApp extends StatelessWidget {
       home: TelaLogin()
     );
   }
-  }
+}

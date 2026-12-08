@@ -1,11 +1,9 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
-/// Domínio das contas acadêmicas do IFMA (confirmar com a TI do campus).
+/// Domínio das contas acadêmicas do IFMA
 const String kDominioAcademico = 'acad.ifma.edu.br';
 
-/// Serviço SÓ PARA TESTE: faz o login Google + Firebase e devolve o usuário.
-/// Não guarda nada e não navega para lugar nenhum.
 class LoginGoogle {
   LoginGoogle._();
 
@@ -15,7 +13,7 @@ class LoginGoogle {
     if (_iniciado) return;
     // No Android o serverClientId vem do google-services.json (client_type 3).
     // hostedDomain faz o Google mostrar só contas do domínio acadêmico.
-    await GoogleSignIn.instance.initialize();
+    await GoogleSignIn.instance.initialize(hostedDomain: kDominioAcademico);
     _iniciado = true;
   }
 
@@ -53,7 +51,6 @@ class LoginGoogle {
     }
   }
 
-    /// Desfaz o login para o próximo teste começar do zero.
   static Future<void> sair() async {
     await FirebaseAuth.instance.signOut();
     await GoogleSignIn.instance.signOut();
