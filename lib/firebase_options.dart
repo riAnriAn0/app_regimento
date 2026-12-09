@@ -50,7 +50,7 @@ class DefaultFirebaseOptions {
     apiKey: 'AIzaSyAwYZuc0EQOTAYIweDaJzEWv1xONpItAoA',
     appId: '1:217065599002:android:2057af8ae39f10b48b61a3',
     messagingSenderId: '217065599002',
-    projectId: 'appregimento',
+    projectId: 'appregimentoa',
     databaseURL: 'https://appregimento-default-rtdb.firebaseio.com',
     storageBucket: 'appregimento.firebasestorage.app',
   );
